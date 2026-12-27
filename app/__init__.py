@@ -38,6 +38,33 @@ def create_app(config=Config):
     for bp in (auth_bp, documents_bp, innovazione_bp, innovation_lab_bp, quality_objectives_bp, risorse_bp, sgq_bp, sistemi_bp, vsme_bp, vsme_report_bp, vsme_2026_bp):
         app.register_blueprint(bp)
 
+    if app.config.get("TRAINING_TENANT"):
+        from flask import abort, request
+        from flask_login import login_user
+        from .models import User
+        from pathlib import Path
+
+        @app.before_request
+        def _training_access():
+            if request.environ.get("iso.training.tenant") != app.config["TRAINING_TENANT"]:
+                abort(403)
+            # Niente PIN dimostrativi, niente chiamate AI esterne dal pilota.
+            if request.endpoint == "auth.login":
+                return redirect(url_for("home"))
+            if request.endpoint and "genera_bozza" in request.endpoint:
+                abort(403, "Generazione AI esterna non attiva nel pilota.")
+            # I documenti di testo sono consentiti; i parser di file binari
+            # e la relativa scansione saranno collaudati prima di abilitarli.
+            if request.method == "POST" and request.mimetype == "multipart/form-data":
+                for _, uploaded in request.files.items(multi=True):
+                    if uploaded.filename and Path(uploaded.filename).suffix.lower() not in (".txt", ".csv"):
+                        abort(415, "Nel pilota sono ammessi allegati TXT e CSV.")
+            if not current_user.is_authenticated or not current_user.is_owner:
+                owner = User.query.filter_by(role="owner",active=True).order_by(User.id).first()
+                if not owner:
+                    abort(403)
+                login_user(owner,remember=False)
+
     @app.context_processor
     def _azienda():
         return {"RAGIONE_SOCIALE": app.config["RAGIONE_SOCIALE"]}
