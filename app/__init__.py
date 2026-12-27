@@ -34,7 +34,8 @@ def create_app(config=Config):
     from .sistemi import sistemi_bp
     from .vsme import vsme_bp
     from .vsme_report import vsme_report_bp
-    for bp in (auth_bp, documents_bp, innovazione_bp, innovation_lab_bp, quality_objectives_bp, risorse_bp, sgq_bp, sistemi_bp, vsme_bp, vsme_report_bp):
+    from .vsme_2026 import vsme_2026_bp
+    for bp in (auth_bp, documents_bp, innovazione_bp, innovation_lab_bp, quality_objectives_bp, risorse_bp, sgq_bp, sistemi_bp, vsme_bp, vsme_report_bp, vsme_2026_bp):
         app.register_blueprint(bp)
 
     @app.context_processor
