@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Bozza relazione VSME {{ year }}{% endblock %}
+{% block content %}
+<style>@media print{header,nav,footer,.no-print{display:none!important}.card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}.page{max-width:none;padding:0}}.report-value{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<div class="intro"><p class="eyebrow">DOSSIER DI LAVORO · {{ version }}</p><h1>Relazione sulla sostenibilità {{ year }}</h1><p><strong>{{ RAGIONE_SOCIALE }}</strong> · Opzione {{ option }} — {{ 'Base' if option=='A' else 'Base e modulo completo' }}</p>
+<p>Bozza da riesaminare. Nessuna dichiarazione di conformità automatica. Fonte metodologica: <a href="{{ source }}">{{ version }}</a>.</p>
+<p>{{ reviewed }} voci verificate su {{ total }} · {{ omitted }} omissioni motivate · {{ pending }} da completare · {{ alerts|length }} verifiche di coerenza aperte.</p>
+<p class="no-print"><a href="{{ url_for('vsme_2026.index',anno=year) }}">Torna al registro</a> · <button class="btn" onclick="window.print()">Stampa / PDF</button></p></div>
+{% if alerts %}<section class="card"><h2>Controlli da riesaminare</h2><ul>{% for warning in alerts %}<li>{{ warning }}</li>{% endfor %}</ul></section>{% endif %}
+{% for module, rows in groups.items() %}
+<section class="card"><h2>{{ module }} · {{ titles[module] }}</h2>
+{% for item in rows %}{% set f=item.field %}{% set row=item.row %}
+<div class="document-row" style="flex-direction:column;align-items:stretch;gap:4px">
+<strong>{{ f.label }} {% if f.unit %}({{ f.unit }}){% endif %}</strong>
+{% if item.state=='reviewed' %}
+<p class="report-value">{{ row.value }}</p><p class="muted report-value">Fonte: {{ row.evidence }}</p>{% if row.notes %}<p class="muted report-value">{{ row.notes }}</p>{% endif %}
+{% elif item.state=='not_applicable' %}
+<p class="muted report-value">Omissione motivata: {{ row.notes }}</p>
+{% else %}
+<p class="muted">Dato da completare / verificare{% if item.problem %}: {{ item.problem }}{% endif %}.</p>
+{% endif %}
+</div>
+{% endfor %}
+</section>
+{% endfor %}
+{% endblock %}
