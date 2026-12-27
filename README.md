@@ -39,3 +39,11 @@ Il gestionale contiene il percorso **Innovazione → Laboratorio ISO 56001** (`/
 - Non certifica automaticamente la conformità e **non contiene il testo normativo ISO**.
 
 I documenti riscritti per il corso Master Campus Academy sono consegnati in un archivio separato; non sono inclusi automaticamente nel deployment del gestionale. L'attivazione pubblica e l'esperienza dell'allievo richiedono collaudo e verifica del deploy.
+
+
+## Registro VSME 2026 (bozza di lavoro)
+Il cruscotto apre il registro basato sull'allegato I del Regolamento delegato (UE) 2026/1560: B1–B11, C1–C9 e opzioni A/B. Ogni voce verificata richiede fonte/evidenza; le omissioni devono essere motivate. I controlli di quadratura su energia, rifiuti e acqua segnalano anomalie, non certificano la conformità. Relazione stampabile da riesaminare.
+
+I registri precedenti B/N/BP e i loro dati rimangono inalterati nella tabella storica. Le nuove tabelle vengono create con create_all, senza riclassificare automaticamente dati o unità. /vsme/ resta accessibile come schema storico; /vsme/v2026/ è il nuovo ingresso. Consultare lo [standard ufficiale](https://eur-lex.europa.eu/eli/reg_del/2026/1560/oj) e verificare perimetro, applicabilità e requisiti completi.
+
+**Non aprire l'istanza ISO Suite agli allievi**: i gestionali condivisi non sono ancora multi-tenant. Il collegamento Academy richiede ambienti separati o isolamento a livello di database e verifiche delle autorizzazioni.
