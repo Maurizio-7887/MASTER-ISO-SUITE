@@ -168,7 +168,7 @@ class TrainingGateway:
         def private_start(status,headers,exc_info=None):
             drop={"cache-control","referrer-policy","x-content-type-options","content-security-policy"}
             headers=[(k,v) for k,v in headers if k.lower() not in drop]
-            headers.extend([("Cache-Control","no-store"),("Referrer-Policy","no-referrer"),
+            headers.extend([("Cache-Control","no-store"),("Referrer-Policy","same-origin"),
                             ("X-Content-Type-Options","nosniff"),
                             ("Content-Security-Policy","frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'")])
             return start_response(status,headers,exc_info)
