@@ -33,6 +33,6 @@
 <a class="launchpad-tile" href="{{ url_for('sistemi.norma', codice='iso45001') }}"><span class="launchpad-tile-icon">🦺</span>ISO 45001 · Salute e sicurezza<small>rischi alti {{ sist.iso45001.rischi_alti }} · eventi aperti {{ sist.iso45001.eventi_aperti }}</small></a>
 <a class="launchpad-tile" href="{{ url_for('sistemi.norma', codice='sa8000') }}"><span class="launchpad-tile-icon">🤝</span>SA8000 · Responsabilità sociale<small>segnalazioni aperte {{ sist.sa8000.eventi_aperti }}</small></a></div></section>
 <section class="launchpad-group launchpad-purple"><h2>🌱 Sostenibilità · VSME</h2><div class="launchpad-tiles">
-<a class="launchpad-tile" href="{{ url_for('vsme.index') }}"><span class="launchpad-tile-icon">🌱</span>Registro indicatori VSME<small>Modulo base, narrativo, partner</small></a>
-<a class="launchpad-tile" href="{{ url_for('vsme_report.allegato', anno=n.anno) }}"><span class="launchpad-tile-icon">📄</span>Relazione di sostenibilità<small>allegato al bilancio</small></a></div></section>
+<a class="launchpad-tile" href="{{ url_for('vsme_2026.index') }}"><span class="launchpad-tile-icon">🌱</span>Registro indicatori VSME<small>Modulo base B1–B11 e completo C1–C9</small></a>
+<a class="launchpad-tile" href="{{ url_for('vsme_2026.report', year=n.anno if n.anno >= 2026 else 2026) }}"><span class="launchpad-tile-icon">📄</span>Relazione di sostenibilità<small>bozza da verificare</small></a></div></section>
 </div>{% endblock %}

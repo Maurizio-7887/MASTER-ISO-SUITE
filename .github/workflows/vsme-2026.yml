@@ -1,0 +1,22 @@
+name: VSME 2026 - registro e storico
+on:
+  pull_request:
+    paths:
+      - 'app/vsme*.py'
+      - 'app/models.py'
+      - 'app/__init__.py'
+      - 'app/templates/vsme*/**'
+      - 'tests/test_vsme_2026.py'
+      - '.github/workflows/vsme-2026.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests/test_vsme_2026.py tests/test_suite.py

@@ -808,3 +808,22 @@ class MgmtAssessment(db.Model):
     assessor = db.Column(db.String(150), nullable=True)
     scores = db.Column(db.JSON, nullable=False, default=dict)
     notes = db.Column(db.JSON, nullable=False, default=dict)
+
+
+# Versione 2026 separata: nessuna riclassificazione automatica della bozza 2024.
+class Vsme2026Dossier(db.Model):
+    __tablename__ = "vsme_2026_dossier"
+    year = db.Column(db.Integer, primary_key=True)
+    option = db.Column(db.String(1), nullable=False, default="A")
+    updated_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class Vsme2026Entry(db.Model):
+    __tablename__ = "vsme_2026_entry"
+    year = db.Column(db.Integer, db.ForeignKey("vsme_2026_dossier.year"), primary_key=True)
+    field_key = db.Column(db.String(64), primary_key=True)
+    value = db.Column(db.Text, nullable=False, default="")
+    evidence = db.Column(db.Text, nullable=False, default="")
+    notes = db.Column(db.Text, nullable=False, default="")
+    status = db.Column(db.String(20), nullable=False, default="draft")
+    updated_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)

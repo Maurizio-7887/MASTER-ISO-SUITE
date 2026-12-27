@@ -101,7 +101,7 @@ table.indice-finale tr:nth-child(even) td{background:#fafbfc}
   <div>
     <p class="eyebrow">{{ config.RAGIONE_SOCIALE }}</p>
     <h1>Bilancio di<br>Sostenibilità</h1>
-    <span class="badge-standard">VSME ESRS COMPLIANT — Standard EFRAG, gennaio 2024</span>
+    <span class="badge-standard">ARCHIVIO — BOZZA EFRAG, gennaio 2024; non attestazione di conformità</span>
   </div>
   <div class="footer-cop">
     <p>Allegato al Bilancio d'esercizio {{ anno }}<br>
@@ -125,15 +125,7 @@ table.indice-finale tr:nth-child(even) td{background:#fafbfc}
   {% for m in moduli_bp %}<div class="indice-sotto"><span>{{ m.codice }} — {{ m.nome }}</span><span>{{ m.completati }}/{{ m.totale }}</span></div>{% endfor %}
   {% endif %}
 
-  <p style="margin-top:30px;color:var(--grigio)">La presente sezione è redatta sulla base dello Standard Europeo di Rendicontazione di
-  Sostenibilità per le PMI non quotate (VSME ESRS), pubblicato da EFRAG nel gennaio 2024,
-  su base volontaria. La numerazione dei paragrafi segue quella prevista dallo standard, per
-  agevolarne la lettura e il confronto con altre relazioni redatte secondo lo stesso schema.
-  Il capitolo 8.1 (Modulo Base) costituisce di per sé la dichiarazione volontaria completa.
-  {% if moduli_narrativi or moduli_bp %}I capitoli 8.2 e 8.3 sono approfondimenti facoltativi,
-  inclusi in questo documento perché già richiesti da una banca, un finanziatore o un grande
-  cliente/capogruppo della filiera — non sono un requisito dello standard per la sola
-  dichiarazione di base.{% endif %}</p>
+  <p style="margin-top:30px;color:var(--grigio)">Schema storico di lavoro basato sulla bozza EFRAG di gennaio 2024. La numerazione B/N/BP è mantenuta per consultare i dati originali: non rappresenta il registro 2026 né attesta la conformità.</p>
 </section>
 
 <!-- 8.1 MODULO BASE -->
@@ -268,17 +260,7 @@ table.indice-finale tr:nth-child(even) td{background:#fafbfc}
 
   <div class="nota-metodologica">
     <h3 style="margin-top:0">Nota metodologica</h3>
-    <p>Il presente Allegato al Bilancio è redatto secondo lo Standard Europeo di Rendicontazione
-    di Sostenibilità per le PMI non quotate (VSME ESRS), pubblicato da EFRAG nel gennaio 2024,
-    su base volontaria. Il capitolo 8.1 (Modulo Base) costituisce da solo la dichiarazione
-    volontaria completa richiesta dallo standard.
-    {% if moduli_narrativi or moduli_bp %}I capitoli 8.2 (Narrativo-PAT) e/o 8.3 (Partner
-    Commerciali), se presenti in questo documento, sono approfondimenti facoltativi: sono stati
-    compilati perché già richiesti da una banca, un finanziatore o un grande cliente/capogruppo
-    della filiera, e non perché imposti dallo standard per la sola dichiarazione di base.
-    {% else %}I moduli facoltativi Narrativo-PAT e Partner Commerciali non risultano compilati:
-    non sono richiesti per la dichiarazione volontaria di base e vanno predisposti solo se
-    richiesti da una banca, un finanziatore o un grande cliente della filiera.{% endif %}</p>
+    <p>Documento storico di lavoro basato sulla bozza EFRAG di gennaio 2024. I dati sono mantenuti nel formato originale; non costituiscono una dichiarazione di conformità. Per una nuova relazione utilizzare il registro aggiornato.</p>
     <p>Periodo di rendicontazione: dal 1° gennaio al 31 dicembre {{ anno }}. Perimetro di
     rendicontazione: {{ config.RAGIONE_SOCIALE }}, {{ config.SEDE_LEGALE }}.</p>
     <p>Gli indicatori di processo (non conformità, obiettivi, rischi, ore di formazione)
