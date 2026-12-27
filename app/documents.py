@@ -103,7 +103,7 @@ def download(document_id):
     # scaricarlo se non ha un proprio visualizzatore Office integrato).
     document = db.get_or_404(SourceDocument, document_id)
     return send_from_directory(current_app.config["UPLOAD_FOLDER"], document.stored_name,
-                                download_name=document.original_name, as_attachment=False)
+                                download_name=document.original_name, as_attachment=bool(current_app.config.get("TRAINING_TENANT")))
 
 
 @documents_bp.route("/<int:document_id>/storico")

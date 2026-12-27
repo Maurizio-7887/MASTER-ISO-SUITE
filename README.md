@@ -47,3 +47,15 @@ Il cruscotto apre il registro basato sull'allegato I del Regolamento delegato (U
 I registri precedenti B/N/BP e i loro dati rimangono inalterati nella tabella storica. Le nuove tabelle vengono create con create_all, senza riclassificare automaticamente dati o unità. /vsme/ resta accessibile come schema storico; /vsme/v2026/ è il nuovo ingresso. Consultare lo [standard ufficiale](https://eur-lex.europa.eu/eli/reg_del/2026/1560/oj) e verificare perimetro, applicabilità e requisiti completi.
 
 **Non aprire l'istanza ISO Suite agli allievi**: i gestionali condivisi non sono ancora multi-tenant. Il collegamento Academy richiede ambienti separati o isolamento a livello di database e verifiche delle autorizzazioni.
+
+
+## Sandbox Academy isolato (pilota, non produzione)
+Avviare esclusivamente un servizio Railway dedicato con `gunicorn --workers 1 --threads 4 training_wsgi:app` e un volume persistente separato. Non cambiare il comando del servizio aziendale `wsgi:app`. Configurazione obbligatoria:
+- ISO_TRAINING_ROOT: directory assoluta dedicata (es. /data/academy-iso), non simbolica.
+- ISO_LAUNCH_SECRET: segreto condiviso con MasterLedger, almeno 32 byte; ISO_SESSION_SECRET: diverso, solo Suite, almeno 32 byte.
+- ISO_TRAINING_ORIGIN e ISO_ACADEMY_ORIGIN: origini HTTPS esatte, distinte, senza percorso.
+- ISO_MAX_TENANTS: cap pilota 1–100, default 20.
+
+Protocollo: POST /launch con token HMAC v1 da Academy, audience dedicata, corso global-quality-integrated, soggetto tecnico, scadenze, nonce unico; nessun PIN. Il gateway assegna un tenant opaco stabile, impedisce il riuso del lancio, firma un grant limitato al tenant e valido al massimo 30 minuti. Ogni allievo usa app Flask, SQLite e cartella documenti proprie, inizializzate con il caso simulato. Il DB aziendale non viene utilizzato. Un archivio di controllo persistente contiene solo mappa tecnica e nonce. Nessuna cancellazione automatica dei dati. L'origine è controllata sulle scritture, i cookie sono Secure/HttpOnly/SameSite=Lax e limitati al prefisso. Il login PIN e le funzioni AI esterne sono disattivati; gli allegati nel pilota sono limitati a TXT/CSV.
+
+Limiti: singola replica, volume locale persistente, massimo numero di sandbox configurato, niente revoca in tempo reale (il grant scade entro 30 minuti), niente condivisione di documenti, niente verifica di sicurezza completa. Non attivare iscritti paganti prima di test integrati, backup/restore per tenant, limiti disco e carico, verifica delle scadenze, hardening upload e revisione delle rotte. Prevedere PostgreSQL isolato o architettura diversa per la scala definitiva.
