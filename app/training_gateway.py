@@ -131,10 +131,15 @@ class TrainingGateway:
 
     def __call__(self,environ,start_response):
         request=Request(environ)
-        if request.host.lower()!=urlsplit(self.origin).netloc or environ.get("SCRIPT_NAME"):
-            return self._response("Host non autorizzato.",400)(environ,start_response)
-        if request.path=="/health" and request.method=="GET":
+        host = request.host.lower()
+        allowed_origin = urlsplit(self.origin).netloc
+        # Railway probes use this dedicated Host; never enable it for launch or tenant routes.
+        if (request.path == "/health" and request.method == "GET"
+                and not environ.get("SCRIPT_NAME")
+                and host in (allowed_origin, "healthcheck.railway.app")):
             return self._response("ok")(environ,start_response)
+        if host != allowed_origin or environ.get("SCRIPT_NAME"):
+            return self._response("Host non autorizzato.",400)(environ,start_response)
         if request.path=="/launch":
             return self._launch(request)(environ,start_response)
         match=re.fullmatch(r"/s/([0-9a-f]{32})(/.*)?",request.path)
