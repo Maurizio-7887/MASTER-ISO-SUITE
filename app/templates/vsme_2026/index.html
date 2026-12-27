@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Registro VSME 2026{% endblock %}
+{% block content %}
+<div class="intro"><p class="eyebrow">SOSTENIBILITÀ · {{ version }}</p><h1>Registro VSME {{ year }}</h1><p class="muted">Dossier di lavoro. Ogni dato verificato richiede una fonte; le omissioni devono essere motivate. Non è un attestato di conformità.</p><a href="{{ source }}" target="_blank" rel="noopener">Riferimento ufficiale</a> · <a href="{{ url_for('vsme.index',anno=year) }}">Archivio bozza 2024 ({{ legacy_count }} voci)</a></div>
+<section class="card">
+<h2>Anno e opzione</h2>
+<form method="get" class="inline-form"><label>Anno <input type="number" name="anno" min="2026" max="2100" value="{{ year }}" required></label><button class="btn">Apri</button></form>
+<form method="post" class="inline-form" action="{{ url_for('vsme_2026.option',year=year) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Perimetro delle informative <select name="option"><option value="A" {% if option=='A' %}selected{% endif %}>A · modulo base B1–B11</option><option value="B" {% if option=='B' %}selected{% endif %}>B · base + completo C1–C9</option></select></label><button class="btn primary">Salva opzione</button>
+</form>
+<p class="muted">Il passaggio da B ad A non cancella le voci C. La scelta non certifica la conformità.</p>
+</section>
+<section class="metrics">
+<div class="metric"><small>Verificati</small><strong>{{ reviewed }}/{{ total }}</strong></div>
+<div class="metric"><small>Omissioni motivate</small><strong>{{ omitted }}</strong></div>
+<div class="metric"><small>Da completare o correggere</small><strong>{{ pending }}</strong></div>
+<div class="metric"><small>Controlli da riesaminare</small><strong>{{ alerts|length }}</strong></div>
+</section>
+{% if alerts %}<section class="card"><h2>Controlli di coerenza</h2><ul>{% for warning in alerts %}<li>{{ warning }}</li>{% endfor %}</ul></section>{% endif %}
+<section class="card"><h2>Relazione di sostenibilità</h2><a class="btn primary" href="{{ url_for('vsme_2026.report',year=year) }}">Apri bozza stampabile</a><p class="muted">Solo valori verificati, con fonti; evidenza delle voci mancanti. Le informazioni non vengono inventate o dedotte dall'archivio 2024.</p></section>
+{% for module, rows in groups.items() %}
+<details class="card document-list" {% if loop.first %}open{% endif %} id="module-{{ module }}">
+<summary><b>{{ module }} – {{ titles[module] }}</b> · {{ rows|selectattr('state','equalto','reviewed')|list|length }}/{{ rows|length }} verificati</summary>
+{% for item in rows %}{% set f=item.field %}{% set row=item.row %}
+<div class="document-row" id="{{ f.key }}" style="flex-direction:column;align-items:stretch;gap:8px">
+<h3>{{ f.label }} {% if f.unit %}<small>({{ f.unit }})</small>{% endif %}</h3>
+<p class="muted">§ {{ f.ref }} · {{ {'required':'Richiede risposta','conditional':'Dipende dall’applicabilità','small':'Facoltativo fino a 10 dipendenti, motivare','optional':'Facoltativo'}[f.applicability] }}</p>
+{% if item.problem %}<p class="flash error">{{ item.problem }}</p>{% endif %}
+<form method="post" class="form-grid" action="{{ url_for('vsme_2026.save',year=year,key=f.key) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Valore {% if f.kind in ('number','integer','percent','signedpercent') %}(senza separatore migliaia){% endif %}
+<textarea name="value" maxlength="4000" rows="2">{{ row.value if row else '' }}</textarea></label>
+<label>Fonte / evidenza<textarea name="evidence" maxlength="4000" rows="2" placeholder="Documento, data, metodo, riferimento">{{ row.evidence if row else '' }}</textarea></label>
+<label>Note / motivo omissione<textarea name="notes" maxlength="4000" rows="2">{{ row.notes if row else '' }}</textarea></label>
+<label>Stato<select name="status"><option value="draft" {% if item.state=='draft' %}selected{% endif %}>Da compilare / bozza</option><option value="reviewed" {% if item.state=='reviewed' %}selected{% endif %}>Verificato</option>{% if f.applicability!='required' %}<option value="not_applicable" {% if item.state=='not_applicable' %}selected{% endif %}>Omissione motivata</option>{% endif %}</select></label>
+<button class="btn primary">Salva voce</button>
+</form>
+</div>
+{% endfor %}
+</details>
+{% endfor %}
+<script>
+if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target){const group=target.closest('details');if(group)group.open=true;target.scrollIntoView({block:'start'});}}
+</script>
+{% endblock %}
