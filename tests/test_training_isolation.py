@@ -100,3 +100,16 @@ def test_sandbox_http_and_data_isolation(tmp_path):
     assert a.test_client().get("/cruscotto").status_code==403
     assert one.post(path1+"/auth/logout",base_url=ISO,headers={"Origin":ISO}).status_code==303
     assert one.get(path1+"/cruscotto",base_url=ISO).status_code==403
+
+
+def test_railway_healthcheck_host_is_only_allowed_for_health(tmp_path):
+    gateway = TrainingGateway(tmp_path / "pilot", LAUNCH_KEY, SESSION_KEY, ISO, ACADEMY, 2)
+    c = Client(gateway, Response)
+    rh = "http://healthcheck.railway.app"
+    assert c.get("/health", base_url=rh).status_code == 200
+    assert c.get("/health", base_url=ISO).status_code == 200
+    assert c.get("/health", base_url="https://untrusted.test").status_code == 400
+    assert c.post("/launch", base_url=rh, data={"token": token(claims())},
+                  headers={"Origin": ACADEMY}).status_code == 400
+    assert c.get("/s/" + "a" * 32 + "/cruscotto", base_url=rh).status_code == 400
+    assert c.post("/health", base_url=rh).status_code == 400
