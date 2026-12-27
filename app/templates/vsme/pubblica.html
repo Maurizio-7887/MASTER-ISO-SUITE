@@ -1,5 +1,5 @@
-{% extends 'base.html' %}{% block title %}VSME — Estratto {{ anno }}{% endblock %}{% block content %}
-<div class="intro"><p class="eyebrow">DICHIARAZIONE VOLONTARIA DI SOSTENIBILITÀ — VSME ESRS</p><h1>Indicatori di sostenibilità {{ anno }}</h1><p class="muted">Estratto redatto su base volontaria secondo lo Standard Europeo di Rendicontazione di Sostenibilità per le PMI non quotate (VSME ESRS, EFRAG). Il nucleo della dichiarazione è il Modulo Base; eventuali indicatori aggiuntivi mostrati qui sotto sono approfondimenti facoltativi, compilati e pubblicati solo perché già richiesti da un partner commerciale o finanziario. Pronto per la pubblicazione sul sito internet.</p></div>
+{% extends 'base.html' %}{% block title %}VSME — Estratto {{ anno }}{% endblock %}{% block content %}<div class="flash error">Estratto storico basato sulla bozza VSME 2024. Non è una dichiarazione di conformità.</div>
+<div class="intro"><p class="eyebrow">ARCHIVIO STORICO — BOZZA VSME 2024</p><h1>Indicatori di sostenibilità {{ anno }}</h1><p class="muted">Estratto redatto su base volontaria secondo lo Standard Europeo di Rendicontazione di Sostenibilità per le PMI non quotate (VSME ESRS, EFRAG). Il nucleo della dichiarazione è il Modulo Base; eventuali indicatori aggiuntivi mostrati qui sotto sono approfondimenti facoltativi, compilati e pubblicati solo perché già richiesti da un partner commerciale o finanziario. Pronto per la pubblicazione sul sito internet.</p></div>
 
 {% macro sezione(m) %}
 <section class="card document-list"><h2>{{ m.codice }} — {{ m.nome }}</h2>
